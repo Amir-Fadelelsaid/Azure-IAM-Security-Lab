@@ -1,0 +1,7 @@
+[
+  {
+    "roleDefinitionName": "Owner",
+    "scope": "/subscriptions/example",
+    "principalId": "synthetic-user"
+  }
+]
