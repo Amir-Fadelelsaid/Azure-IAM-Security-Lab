@@ -1,0 +1,16 @@
+name: Check Azure RBAC audit
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s rbac-audit -v
+      - run: python rbac-audit/audit_rbac.py rbac-audit/example.json
