@@ -33,3 +33,16 @@ SigninLogs
 | project TimeGenerated, AppDisplayName, ResultType, AuthenticationRequirement, CorrelationId
 | order by TimeGenerated desc
 ```
+
+## Automated RBAC review
+
+The [offline Python utility](rbac-audit/audit_rbac.py) reviews normalized role assignment records for selected privileged built-in role names at subscription, management group or root scope, and duplicate records. The [synthetic fixture](rbac-audit/example.json) requires no credentials.
+
+```sh
+python3 rbac-audit/audit_rbac.py rbac-audit/example.json
+python3 -m unittest discover -s rbac-audit -v
+```
+
+[Seven regression tests](rbac-audit/test_audit_rbac.py) cover scope, role, duplicates and empty input. [Automated execution history](https://github.com/Amir-Fadelelsaid/Azure-IAM-Security-Lab/actions/workflows/rbac-audit.yml) records results.
+
+For authorized live review, export role assignments with Azure CLI and normalize the roleDefinitionName, scope and principalId fields. Keep real exports private. This heuristic does not resolve custom roles, group membership, PIM, inherited access or effective permissions. Broad roles may be justified; findings require contextual review. Duplicate records may be export artifacts rather than duplicate Azure assignments.
